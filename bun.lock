@@ -18,6 +18,9 @@
     "apps/admin": {
       "name": "admin",
       "version": "0.0.1",
+      "dependencies": {
+        "@unshiftingshadows/quiz-ui": "workspace:*",
+      },
       "devDependencies": {
         "@cloudflare/workers-types": "^4.20260423.1",
         "@sveltejs/adapter-auto": "^7.0.1",
@@ -86,8 +89,8 @@
         "typescript": "^6.0.3",
       },
     },
-    "packages/ui": {
-      "name": "ui",
+    "packages/quiz-ui": {
+      "name": "@unshiftingshadows/quiz-ui",
       "dependencies": {
         "@unshiftingshadows/quiz": "workspace:*",
       },
@@ -393,6 +396,8 @@
 
     "@unshiftingshadows/quiz": ["@unshiftingshadows/quiz@workspace:packages/quiz"],
 
+    "@unshiftingshadows/quiz-ui": ["@unshiftingshadows/quiz-ui@workspace:packages/quiz-ui"],
+
     "acorn": ["acorn@8.16.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw=="],
 
     "admin": ["admin@workspace:apps/admin"],
@@ -596,8 +601,6 @@
     "turbo": ["turbo@2.9.6", "", { "optionalDependencies": { "@turbo/darwin-64": "2.9.6", "@turbo/darwin-arm64": "2.9.6", "@turbo/linux-64": "2.9.6", "@turbo/linux-arm64": "2.9.6", "@turbo/windows-64": "2.9.6", "@turbo/windows-arm64": "2.9.6" }, "bin": { "turbo": "bin/turbo" } }, "sha512-+v2QJey7ZUeUiuigkU+uFfklvNUyPI2VO2vBpMYJA+a1hKFLFiKtUYlRHdb3P9CrAvMzi0upbjI4WT+zKtqkBg=="],
 
     "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
-
-    "ui": ["ui@workspace:packages/ui"],
 
     "undici": ["undici@7.25.0", "", {}, "sha512-xXnp4kTyor2Zq+J1FfPI6Eq3ew5h6Vl0F/8d9XU5zZQf1tX9s2Su1/3PiMmUANFULpmksxkClamIZcaUqryHsQ=="],
 
