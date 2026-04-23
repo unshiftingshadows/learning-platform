@@ -1,0 +1,9 @@
+# Copy to .dev.vars and fill in values
+# This file is used by wrangler dev for local secrets
+
+JWT_SECRET=replace-me-with-a-real-secret
+HMAC_SECRET=replace-me-with-a-real-secret
+
+# Only needed for hosted service (not required for self-hosting)
+# STRIPE_SECRET_KEY=sk_test_...
+# STRIPE_WEBHOOK_SECRET=whsec_...

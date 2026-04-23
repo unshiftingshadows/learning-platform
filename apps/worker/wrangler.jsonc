@@ -1,0 +1,78 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "platform-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-01",
+
+  // Shared identity database (tenants, users, roles, sessions, integrations)
+  // Used by ALL products
+  "d1_databases": [
+    {
+      "binding": "IDENTITY_DB",
+      "database_name": "identity-db",
+      "database_id": "<your-id>"
+    },
+    {
+      "binding": "QUIZ_DB",
+      "database_name": "quiz-db",
+      "database_id": "<your-id>"
+    }
+    // Future:
+    // {
+    //   "binding": "LMS_DB",
+    //   "database_name": "lms-db",
+    //   "database_id": "<your-id>"
+    // }
+  ],
+
+  // Shared media storage — all products upload here
+  // Prefix keys by product: quiz/<tenant>/<id>.png, lms/<tenant>/<id>.mp4
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "platform-media"
+    }
+  ],
+
+  // Shared KV — tenant config, sessions, feature flags
+  // Prefix keys by concern: tenant:<host>, session:<token>, entitlement:<tenant>
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "<your-id>"
+    }
+  ],
+
+  // Durable Objects — namespaced by product
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TEST_SESSION",
+        "class_name": "TestSessionDO"
+      }
+      // Future:
+      // {
+      //   "name": "LIVE_LESSON",
+      //   "class_name": "LiveLessonDO"
+      // }
+    ]
+  },
+
+  // Single event queue — events self-identify by type prefix
+  // "quiz.test.completed", "lms.course.enrolled", etc.
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENT_QUEUE",
+        "queue": "platform-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "platform-events",
+        "max_batch_size": 10,
+        "max_retries": 3
+      }
+    ]
+  }
+}

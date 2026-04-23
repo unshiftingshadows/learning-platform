@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.svelte-kit/
+.turbo/
+*.tsbuildinfo
+
+# Cloudflare
+.wrangler/
+.mf/
+.dev.vars
+
+# Environment
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Test
+coverage/
+
+# Bun
+bun.lockb

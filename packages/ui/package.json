@@ -1,0 +1,20 @@
+{
+  "name": "ui",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@sveltejs/package": "^2.5.7",
+    "@testing-library/svelte": "^5.3.1",
+    "@types/bun": "latest",
+    "jsdom": "^29.0.2",
+    "svelte": "^5.55.4",
+    "svelte-check": "^4.4.6"
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@unshiftingshadows/quiz": "workspace:*"
+  }
+}
